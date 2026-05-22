@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Flashback</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #080608;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      background-image: url('image.jpeg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.35) saturate(1.4);
+      z-index: 0;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 20%, #080608 90%);
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 2rem;
+      max-width: 700px;
+      animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 18vw, 130px);
+      line-height: 0.92;
+      letter-spacing: 0.04em;
+      color: #fff;
+      text-shadow: 0 0 80px rgba(180, 80, 255, 0.35);
+    }
+
+    h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255,255,255,0.45);
+    }
+
+    .subtitle {
+      margin-top: 1.4rem;
+      font-size: clamp(14px, 2.5vw, 18px);
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      color: rgba(240, 220, 255, 0.65);
+      line-height: 1.6;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: rgba(180, 80, 255, 0.5);
+      margin: 2rem auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      background: transparent;
+      border: 1px solid rgba(200, 120, 255, 0.6);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .btn:hover {
+      background: rgba(180, 80, 255, 0.15);
+      border-color: rgba(200, 120, 255, 1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-image"></div>
+  <div class="bg-vignette"></div>
+
+  <div class="container">
+    <h1>Future<br><span class="outline">Flashback</span></h1>
+    <p class="subtitle">Let's relive the 80's in a sustainable future</p>
+    <div class="divider"></div>
+    <button class="btn">Buy your tickets now!</button>
+  </div>
+
+</body>
+</html>
